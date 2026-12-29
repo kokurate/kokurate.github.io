@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<!--
+    HOW THIS PAGE WORKS
+
+    The site is an old pager. Every page you see is a <section class="screen">.
+    Only one screen shows at a time: the one named in the address bar.
+    Example: index.html#about shows <section class="screen" id="about">.
+
+    To change words:     edit this file.
+    To change the look:  edit css/style.css.
+    To change behaviour: edit js/app.js (clock, theme, keyboard) or js/cursor.js.
+-->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kokurate</title>
+    <meta name="description" content="Fredrik, aka Kokurate. Security analyst, penetration tester, and sometimes a vulnerability researcher.">
+    <meta property="og:title" content="Kokurate">
+    <meta property="og:description" content="Security analyst, penetration tester, and sometimes a vulnerability researcher.">
+    <meta property="og:url" content="https://kokurate.github.io/">
+    <meta property="og:type" content="website">
+
+    <link rel="icon" href="images/icon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ===== TOP BAR ===== -->
+    <header class="top-bar">
+        <a href="#home">Kokurate</a>
+        <p class="clock">
+            <span id="date"></span>
+            <span id="time"></span>
+        </p>
+        <button type="button" id="theme-button">Dark</button>
+    </header>
+
+
+    <main>
+
+        <!-- ===== HOME ===== -->
+        <section class="screen" id="home">
+            <div class="hello">
+                <div class="face" role="img" aria-label="Pixel drawing of a person with a bar over their eyes">
+                    <span class="eye"></span>
+                    <span class="eye"></span>
+                </div>
+                <h1>Hey, I'm Fredrik.</h1>
+                <p>Online I go by Kokurate. I do some security stuff. Some days I'm the lock. Some days I'm the lockpick.</p>
+            </div>
+
+            <nav class="menu" aria-label="Main menu">
+                <a href="#about">About</a>
+                <a href="#experience">Experience</a>
+                <a href="#credentials">Credentials</a>
+                <a href="#timeline">Timeline</a>
+                <a href="#projects">Projects</a>
+                <a href="#achievements">Achievements</a>
+                <a href="#contact">Contact</a>
+                <a href="#links">Links</a>
+            </nav>
+
+            <p class="hint">Arrow keys to move, Enter to open, Esc to go back</p>
+        </section>
+
+
+        <!-- ===== ABOUT ===== -->
+        <section class="screen" id="about">
+            <header class="screen-title">
+                <h2>About</h2>
+                <a href="#home">Back</a>
+            </header>
+
+            <div class="text">
+                <p>I like both sides of cybersecurity: defending things at work, and breaking them, with permission, to see how they fail. Right now I'm going deeper into offensive security.</p>
+                <p>The learning never stops, whether that's a new certification, another course, or a machine I haven't solved yet.</p>
+                <p>If you have something interesting, red or blue, I'd like to hear about it.</p>
+            </div>
+
+            <a class="button" href="#contact">Keep in touch</a>
+
+            <h3>Details</h3>
+            <ul class="rows">
+                <li>
+                    <span>Name</span>
+                    <div>Fredrik Sanger</div>
+                </li>
+                <li>
+                    <span>Alias</span>
+                    <div>Kokurate</div>
+                </li>
+                <li>
+                    <span>Open to</span>
+                    <div>Cybersecurity opportunities, red or blue</div>
+                </li>
+                <li>
+                    <span>Skills</span>
+                    <div>Offensive security, defensive security, security analysis, penetration testing, bug bounty, ethical hacking, vulnerability assessment, threat hunting, OSINT</div>
+                </li>
+            </ul>
+
+            <h3>Profiles</h3>
+            <ul class="rows">
+                <li>
+                    <span>Bug bounty</span>
+                    <div class="link-list">
+                        <a href="https://hackerone.com/kokurate">HackerOne</a>
+                        <a href="https://bugcrowd.com/h/kokurate">Bugcrowd</a>
+                    </div>
+                </li>
+                <li>
+                    <span>Practice</span>
+                    <div class="link-list">
+                        <a href="https://app.hackthebox.com/users/1448217">Hack The Box</a>
+                        <a href="https://tryhackme.com/p/kokurate">TryHackMe</a>
+                        <a href="https://app.hackviser.com/profile/kokurate">Hackviser</a>
+                    </div>
+                </li>
+                <li>
+                    <span>Code</span>
+                    <div class="link-list">
+                        <a href="https://github.com/kokurate">GitHub</a>
+                    </div>
+                </li>
+                <li>
+                    <span>Writing</span>
+                    <div class="link-list">
+                        <a href="https://medium.com/@kokurate">Medium</a>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+
+        <!-- ===== EXPERIENCE =====
+             To add a job: copy one <li> ... </li> and change the words.
+             class="now" makes the dot blink. Use it for your current job only. -->
+        <section class="screen" id="experience">
+            <header class="screen-title">
+                <h2>Experience</h2>
+                <a href="#home">Back</a>
+            </header>
+
+            <div class="year">
+                <h3>2026</h3>
+                <ul class="timeline">
+                    <li class="now">
+                        <span>Nov to now</span>
+                        <div>
+                            <h4>Security Analyst (L2)</h4>
+                            <!-- js/app.js counts the time from this month until today. -->
+                            <p>Ensign InfoSecurity<span id="time-in-job" data-start="2026-11"></span></p>
+                            <p>Serving as an L2 SOC Analyst, responsible for advanced threat analysis, incident investigation and response. Reviewing use cases and giving detection logic feedback to the security engineering team. Performing health checks and deep, direct investigations across security appliances like CDN, WAF, firewall, EDR, NDR and mail security.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="year">
+                <h3>2025</h3>
+                <ul class="timeline">
+                    <li>
+                        <span>Feb 2025 to Nov 2026</span>
+                        <div>
+                            <h4>Security Analyst (L1)</h4>
+                            <p>Ensign InfoSecurity, 1 yr 10 mos</p>
+                            <p>Served as an L1 SOC Analyst and first responder in a 24/7 SOC, responsible for monitoring security sensors, logs and network traffic for intrusions. Performed the initial analysis and escalated incidents.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="year">
+                <h3>2024</h3>
+                <ul class="timeline">
+                    <li>
+                        <span>Sep to Dec</span>
+                        <div>
+                            <h4>SOC Analyst (L2)</h4>
+                            <p>Visionet Data Internasional, 4 mos</p>
+                            <p>Served as an L2 SOC Analyst, responsible for in-depth analysis of security incidents to understand their scope, risk and impact. Supported the L1 team with incident validation, weekly technical coordination and work instructions. Prepared and presented weekly and monthly reports to clients.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span>Aug</span>
+                        <div>
+                            <h4>Vulnerability Assessment</h4>
+                            <p>Visionet Data Internasional, 1 mo</p>
+                            <p>Responsible for daily server scans and vulnerability assessments using Tenable. Analyzed the results, prioritized the vulnerabilities, and delivered detailed daily reports.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span>Jun to Jul</span>
+                        <div>
+                            <h4>Penetration Tester</h4>
+                            <p>Visionet Data Internasional, 2 mos</p>
+                            <p>Responsible for annual black-box, unauthenticated penetration testing, following OWASP guidelines and best practices. Delivered reports with remediation steps.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span>Jan to Jul</span>
+                        <div>
+                            <h4>SOC Analyst (L1)</h4>
+                            <p>Visionet Data Internasional, 7 mos</p>
+                            <p>Served as an L1 SOC Analyst, responsible for monitoring client networks and systems 24/7 with Wazuh, Trellix, SentinelOne and Sangfor. Investigated suspicious files, URLs, domains and IPs. Created incident reports and managed tickets.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="year">
+                <h3>2023</h3>
+                <ul class="timeline">
+                    <li>
+                        <span>Oct to Nov</span>
+                        <div>
+                            <h4>Cyber Security Bootcamp</h4>
+                            <p>Visionet Data Internasional, 2 mos</p>
+                            <p>Trained in operating systems, networking, red team, blue team security monitoring, vulnerability management and malware analysis.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="year">
+                <h3>2021</h3>
+                <ul class="timeline">
+                    <li>
+                        <span>Mar to Sep</span>
+                        <div>
+                            <h4>Technical Support Intern</h4>
+                            <p>Manado State University, 6 mos</p>
+                            <p>Served as a technical support intern, responsible for printers, file sharing, software installations and access points. Also designed event posters and developed websites.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+
+        <!-- ===== CREDENTIALS ===== -->
+        <section class="screen" id="credentials">
+            <header class="screen-title">
+                <h2>Credentials</h2>
+                <a href="#home">Back</a>
+            </header>
+
+            <!-- To add a certification:
+                 1. Put its picture in images/certificates/
+                 2. Copy one <li> ... </li> below, newest first
+                 3. Change the link, the picture name and the words
+
+                 No picture yet? Use images/certificates/placeholder.svg -->
+            <h3>Certifications</h3>
+            <ul class="certificates">
+                <li>
+                    <a href="https://www.credly.com/badges/aa4c849b-36cb-484a-bde7-f6dabcceabd0">
+                        <img src="images/certificates/splunk-cde.jpg" alt="Certificate">
+                        <h4>Splunk CDE</h4>
+                    </a>
+                    <p>Splunk Certified Cybersecurity Defense Engineer</p>
+                    <p>Splunk, Oct 2026</p>
+                </li>
+                <li>
+                    <a href="https://www.credly.com/badges/b2d72013-4054-4bf3-9c3c-4a44bb8b5b75">
+                        <img src="images/certificates/splunk-cda.jpg" alt="Certificate">
+                        <h4>Splunk CDA</h4>
+                    </a>
+                    <p>Splunk Certified Cybersecurity Defense Analyst</p>
+                    <p>Splunk, Sep 2026</p>
+                </li>
+                <li>
+                    <a href="https://hackviser.com/verify?id=HV-CWSE-UHNEARKO">
+                        <img src="images/certificates/cwse.jpg" alt="Certificate">
+                        <h4>CWSE</h4>
+                    </a>
+                    <p>Certified Web Security Expert</p>
+                    <p>Hackviser, Feb 2026</p>
+                </li>
+                <li>
+                    <a href="https://hackviser.com/verify?id=HV-CAPT-MULDXJ1L">
+                        <img src="images/certificates/capt.jpg" alt="Certificate">
+                        <h4>CAPT</h4>
+                    </a>
+                    <p>Certified Associate Penetration Tester</p>
+                    <p>Hackviser, Feb 2026</p>
+                </li>
+                <li>
+                    <a href="https://www.credly.com/badges/729f50f9-a7fc-4f70-9a5b-47b701f94d4e/">
+                        <img src="images/certificates/splunk-core.jpg" alt="Certificate">
+                        <h4>Splunk Core</h4>
+                    </a>
+                    <p>Splunk Core Certified Power User</p>
+                    <p>Splunk, Jan 2026</p>
+                </li>
+                <li>
+                    <a href="https://certs.ine.com/2f97efce-e861-4b2d-b45a-5a22d020006b#acc.cKl45E18">
+                        <img src="images/certificates/ejpt.jpg" alt="Certificate">
+                        <h4>eJPT</h4>
+                    </a>
+                    <p>Junior Penetration Tester</p>
+                    <p>INE Security, Sep 2025</p>
+                </li>
+            </ul>
+
+            <h3>Education</h3>
+            <ul class="rows">
+                <li>
+                    <span>Jan 2023</span>
+                    <div>
+                        <h4>Bachelor of Computer (S1)</h4>
+                        <p>Informatics Engineering, Manado State University</p>
+                    </div>
+                </li>
+            </ul>
+
+            <h3>Courses</h3>
+            <ul class="rows">
+                <li>
+                    <span>Dec 2026</span>
+                    <div>
+                        <h4>Security Operations (SOC) 201</h4>
+                        <p>TCM Security</p>
+                    </div>
+                </li>
+                <li>
+                    <span>Jul 2024</span>
+                    <div>
+                        <h4>SentinelOne Pre-Sales/Tech Accreditation</h4>
+                        <p>SentinelOne University</p>
+                    </div>
+                </li>
+                <li>
+                    <span>Jul 2024</span>
+                    <div>
+                        <h4>Certified Cyber Security Analyst (C3SA)</h4>
+                        <p>Cyber WarFare Labs</p>
+                    </div>
+                </li>
+                <li>
+                    <span>Jul 2024</span>
+                    <div>
+                        <h4>Web Penetration Testing</h4>
+                        <p>Cyber Academy Indonesia</p>
+                    </div>
+                </li>
+                <li>
+                    <span>Jun 2024</span>
+                    <div>
+                        <h4>Malware Analysis</h4>
+                        <p>Digitalent Kominfo x idCARE.UI</p>
+                    </div>
+                </li>
+                <li>
+                    <span>Jun 2024</span>
+                    <div>
+                        <h4>Ethical Hacking Essentials (EHE)</h4>
+                        <p>EC-Council</p>
+                    </div>
+                </li>
+                <li>
+                    <span>Jun 2024</span>
+                    <div>
+                        <h4>ISO/IEC 27001 Information Security Associate</h4>
+                        <p>SkillFront</p>
+                    </div>
+                </li>
+                <li>
+                    <span>Jun 2024</span>
+                    <div>
+                        <h4>Intelligence Fundamentals</h4>
+                        <p>Recorded Future University</p>
+                    </div>
+                </li>
+                <li>
+                    <span>Oct 2023</span>
+                    <div>
+                        <h4>Ethical Hacking, Penetration Testing and Bug Bounty Hunting</h4>
+                        <p>Udemy</p>
+                    </div>
+                </li>
+                <li>
+                    <span>Oct 2023</span>
+                    <div>
+                        <h4>Offensive Hacking Unfolded</h4>
+                        <p>ComproAvi School</p>
+                    </div>
+                </li>
+                <li>
+                    <span>Aug 2023</span>
+                    <div>
+                        <h4>Introduction to Cyber Security</h4>
+                        <p>Cisco</p>
+                    </div>
+                </li>
+                <li>
+                    <span>May 2023</span>
+                    <div>
+                        <h4>Introduction to Cyber Security</h4>
+                        <p>TryHackMe</p>
+                    </div>
+                </li>
+                <li>
+                    <span>May 2023</span>
+                    <div>
+                        <h4>The Ultimate BAC and IDOR Guide</h4>
+                        <p>Udemy</p>
+                    </div>
+                </li>
+                <li>
+                    <span>Oct 2021</span>
+                    <div>
+                        <h4>Certified Network Defender v2</h4>
+                        <p>Digitalent Kominfo x EC-Council</p>
+                    </div>
+                </li>
+                <li>
+                    <span>Sep 2021</span>
+                    <div>
+                        <h4>Linux Fundamental</h4>
+                        <p>Aguna Course</p>
+                    </div>
+                </li>
+                <li>
+                    <span>Sep 2021</span>
+                    <div>
+                        <h4>Network Fundamental</h4>
+                        <p>Aguna Course</p>
+                    </div>
+                </li>
+                <li>
+                    <span>Aug 2021</span>
+                    <div>
+                        <h4>Menguasai Fundamental Jaringan Komputer</h4>
+                        <p>Coding Studio</p>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+
+        <!-- ===== TIMELINE =====
+             The history of everything: jobs, certifications, courses,
+             achievements, labs and education.
+             To add something: copy one <li> ... </li>, newest at the top. -->
+        <section class="screen" id="timeline">
+            <header class="screen-title">
+                <h2>Timeline</h2>
+                <a href="#home">Back</a>
+            </header>
+
+            <div class="year">
+                <h3>2026</h3>
+                <ul class="timeline">
+                    <li>
+                        <span>3 Dec</span>
+                        <div>
+                            <h4>Completed Security Operations (SOC) 201</h4>
+                            <p>TCM Security</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span>Nov</span>
+                        <div>
+                            <h4>Moved up to Security Analyst (L2)</h4>
+                            <p>Ensign InfoSecurity</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span>30 Oct</span>
+                        <div>
+                            <h4>Certified Splunk Cybersecurity Defense Engineer</h4>
+                            <p>Splunk</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span>28 Sep</span>
+                        <div>
+                            <h4>Certified Splunk Cybersecurity Defense Analyst</h4>
+                            <p>Splunk</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span>17 Mar</span>
+                        <div>
+                            <h4>Pwned <a href="https://app.hackthebox.com/machines/VariaType">VariaType</a></h4>
+                            <p>Medium machine, Hack The Box</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span>15 Mar</span>
+                        <div>
+                            <h4>Pwned <a href="https://app.hackthebox.com/machines/Facts">Facts</a></h4>
+                            <p>Easy machine, Hack The Box</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span>10 Mar</span>
+                        <div>
+                            <h4>Pwned <a href="https://app.hackthebox.com/machines/TwoMillion">TwoMillion</a></h4>
+                            <p>Easy machine, Hack The Box</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span>23 Feb</span>
+                        <div>
+                            <h4>Certified CWSE</h4>
+                            <p>Hackviser</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span>14 Feb</span>
+                        <div>
+                            <h4>Certified CAPT</h4>
+                            <p>Hackviser</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span>14 Jan</span>
+                        <div>
+                            <h4>Certified Splunk Core Power User</h4>
+                            <p>Splunk</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="year">
+                <h3>2025</h3>
+                <ul class="timeline">
+                    <li>
+                        <span>5 Sep</span>
+                        <div>
+                            <h4>Certified eJPT</h4>
+                            <p>INE Security</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span>Mar</span>
+                        <div>
+                            <h4>Recognized by APNIC</h4>
+                            <p>Reported a business logic error</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span>Feb</span>
+                        <div>
+                            <h4>Entered the Informatica Hall of Fame</h4>
+                            <p>Reported a sensitive information leak</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span>Feb</span>
+                        <div>
+                            <h4>Hired as Security Analyst (L1)</h4>
+                            <p>Ensign InfoSecurity</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="year">
+                <h3>2024</h3>
+                <ul class="timeline">
+                    <li>
+                        <span>Dec</span>
+                        <div>
+                            <h4>Recognized by Institut Teknologi Bandung</h4>
+                            <p>Reported a blind SQL injection</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span>Oct</span>
+                        <div>
+                            <h4>Finished 5th in TangSel Bug Bounty 2024</h4>
+                            <p>Reported medium, high and critical vulnerabilities</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span>Sep</span>
+                        <div>
+                            <h4>Recognized by Always Ngoding</h4>
+                            <p>Reported broken access control and a rate limit bypass</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span>Sep</span>
+                        <div>
+                            <h4>Promoted to SOC Analyst (L2)</h4>
+                            <p>Visionet Data Internasional</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span>Aug</span>
+                        <div>
+                            <h4>Moved into vulnerability assessment</h4>
+                            <p>Visionet Data Internasional</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span>Jul</span>
+                        <div>
+                            <h4>Completed SentinelOne Pre-Sales/Tech Accreditation</h4>
+                            <p>SentinelOne University</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span>Jul</span>
+                        <div>
+                            <h4>Completed Certified Cyber Security Analyst (C3SA)</h4>
+                            <p>Cyber WarFare Labs</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span>Jul</span>
+                        <div>
+                            <h4>Completed Web Penetration Testing</h4>
+                            <p>Cyber Academy Indonesia</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span>Jun</span>
+                        <div>
+                            <h4>Completed Malware Analysis</h4>
+                            <p>Digitalent Kominfo x idCARE.UI</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span>Jun</span>
+                        <div>
+                            <h4>Completed Ethical Hacking Essentials (EHE)</h4>
+                            <p>EC-Council</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span>Jun</span>
+                        <div>
+                            <h4>Completed ISO/IEC 27001 Information Security Associate</h4>
+                            <p>SkillFront</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span>Jun</span>
+                        <div>
+                            <h4>Completed Intelligence Fundamentals</h4>
+                            <p>Recorded Future University</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span>Jun</span>
+                        <div>
+                            <h4>Started penetration testing</h4>
+                            <p>Visionet Data Internasional</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span>Feb</span>
+                        <div>
+                            <h4>Recognized by Pemerintah Kota Bekasi</h4>
+                            <p>Reported unauthorized access to the administrator panel</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span>Jan</span>
+                        <div>
+                            <h4>Hired as SOC Analyst (L1)</h4>
+                            <p>Visionet Data Internasional</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="year">
+                <h3>2023</h3>
+                <ul class="timeline">
+                    <li>
+                        <span>Dec</span>
+                        <div>
+                            <h4>Recognized by Universitas Pertamina</h4>
+                            <p>Reported an exposed .git directory</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span>Dec</span>
+                        <div>
+                            <h4>Found my first valid vulnerability</h4>
+                            <p>Komisi Pemberantasan Korupsi (KPK)</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span>Nov</span>
+                        <div>
+                            <h4>Completed the bootcamp final exam</h4>
+                            <p>Visionet Data Internasional</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span>Oct</span>
+                        <div>
+                            <h4>Accepted into the Cyber Security Bootcamp</h4>
+                            <p>Visionet Data Internasional</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span>Oct</span>
+                        <div>
+                            <h4>Completed Ethical Hacking, Penetration Testing and Bug Bounty Hunting</h4>
+                            <p>Udemy</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span>Oct</span>
+                        <div>
+                            <h4>Completed Offensive Hacking Unfolded</h4>
+                            <p>ComproAvi School</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span>Aug</span>
+                        <div>
+                            <h4>Completed Introduction to Cyber Security</h4>
+                            <p>Cisco</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span>May</span>
+                        <div>
+                            <h4>Completed Introduction to Cyber Security</h4>
+                            <p>TryHackMe</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span>May</span>
+                        <div>
+                            <h4>Completed The Ultimate BAC and IDOR Guide</h4>
+                            <p>Udemy</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span>Jan</span>
+                        <div>
+                            <h4>Graduated with a Bachelor of Computer (S1)</h4>
+                            <p>Informatics Engineering, Manado State University</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="year">
+                <h3>2021</h3>
+                <ul class="timeline">
+                    <li>
+                        <span>Oct</span>
+                        <div>
+                            <h4>Completed Certified Network Defender v2</h4>
+                            <p>Digitalent Kominfo x EC-Council</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span>Sep</span>
+                        <div>
+                            <h4>Completed Linux Fundamental</h4>
+                            <p>Aguna Course</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span>Sep</span>
+                        <div>
+                            <h4>Completed Network Fundamental</h4>
+                            <p>Aguna Course</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span>Aug</span>
+                        <div>
+                            <h4>Completed Menguasai Fundamental Jaringan Komputer</h4>
+                            <p>Coding Studio</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span>Mar</span>
+                        <div>
+                            <h4>Started a technical support internship</h4>
+                            <p>Manado State University</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+
+        <!-- ===== PROJECTS ===== -->
+        <section class="screen" id="projects">
+            <header class="screen-title">
+                <h2>Projects</h2>
+                <a href="#home">Back</a>
+            </header>
+
+            <ul class="rows one-column">
+                <li>
+                    <h4>Obsidian knowledge base</h4>
+                    <p>My own notes, with cheatsheets I can reach fast.</p>
+                    <p><span class="redacted" role="img" aria-label="Redacted"></span></p>
+                </li>
+                <li>
+                    <h4><a href="https://github.com/kokurate/lecturer-promotion-application">Lecturer promotion application</a></h4>
+                    <p>A web-based system that keeps lecturer promotions organized.</p>
+                </li>
+                <li>
+                    <h4><a href="https://github.com/kokurate/appela">Complaint service application</a></h4>
+                    <p>My first project. Built with Laravel and Scrum for the computer center at Manado State University.</p>
+                </li>
+                <li>
+                    <h4><a href="https://github.com/kokurate/Python-Mini-Project">Python mini project</a></h4>
+                    <p>Built while I was learning Python.</p>
+                </li>
+            </ul>
+        </section>
+
+
+        <!-- ===== ACHIEVEMENTS =====
+             Each one has three lines: who, what they gave you, what you found.
+             To add a link: put <a href="..."> ... </a> around the second line. -->
+        <section class="screen" id="achievements">
+            <header class="screen-title">
+                <h2>Achievements</h2>
+                <a href="#home">Back</a>
+            </header>
+
+            <h3>Hall of Fame and Recognition</h3>
+            <ul class="rows">
+                <li>
+                    <span>Mar 2025</span>
+                    <div>
+                        <h4>APNIC</h4>
+                        <p class="recognition"><a href="https://www.apnic.net/community/security/apnic-vulnerability-reporting-program/">Vulnerability Reporting Program</a></p>
+                        <p>Identified and reported a business logic error.</p>
+                    </div>
+                </li>
+                <li>
+                    <span>Feb 2025</span>
+                    <div>
+                        <h4>Informatica</h4>
+                        <p class="recognition"><a href="https://www.informatica.com/trust-center/security-researcher-hall-of-fame.html">Vulnerability Hall of Fame</a></p>
+                        <p>Information disclosure leading to a sensitive information leak.</p>
+                    </div>
+                </li>
+                <li>
+                    <span>Dec 2024</span>
+                    <div>
+                        <h4>Institut Teknologi Bandung</h4>
+                        <p class="recognition">Certificate of Recognition</p>
+                        <p>Found a blind SQL injection vulnerability.</p>
+                    </div>
+                </li>
+                <li>
+                    <span>Oct 2024</span>
+                    <div>
+                        <h4>TangSel Bug Bounty 2024</h4>
+                        <p class="recognition">Certificate of Recognition</p>
+                        <p>Finished 5th on the leaderboard with multiple medium, high and critical vulnerabilities, including sensitive data exposure, OTP bypass, stored XSS, broken access control, IDOR and SSRF.</p>
+                    </div>
+                </li>
+                <li>
+                    <span>Sep 2024</span>
+                    <div>
+                        <h4>Always Ngoding</h4>
+                        <p class="recognition">Certificate of Recognition</p>
+                        <p>Found broken access control and a rate limit bypass.</p>
+                    </div>
+                </li>
+                <li>
+                    <span>Feb 2024</span>
+                    <div>
+                        <h4>Pemerintah Kota Bekasi</h4>
+                        <p class="recognition"><a href="https://k-cloud.bekasikota.go.id/s/ibRBeoq4FyYsdea">Certificate of Recognition</a></p>
+                        <p>Found unauthorized access to the administrator panel, leading to sensitive data exposure.</p>
+                    </div>
+                </li>
+                <li>
+                    <span>Dec 2023</span>
+                    <div>
+                        <h4>Universitas Pertamina</h4>
+                        <p class="recognition">Recognition</p>
+                        <p>Discovered an exposed .git directory that could have leaked sensitive data. The organization acknowledged and fixed it.</p>
+                    </div>
+                </li>
+                <li>
+                    <span>Dec 2023</span>
+                    <div>
+                        <h4>Komisi Pemberantasan Korupsi (KPK)</h4>
+                        <p class="recognition">Certificate of Recognition</p>
+                        <p>My first valid vulnerability, found in one of KPK's assets.</p>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+
+        <!-- ===== CONTACT =====
+             The form is sent by formspree.io, which emails you the message. -->
+        <section class="screen" id="contact">
+            <header class="screen-title">
+                <h2>Contact</h2>
+                <a href="#home">Back</a>
+            </header>
+
+            <div class="contact">
+                <form action="https://formspree.io/f/xpzgpkro" method="POST">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" autocomplete="name" required>
+
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" autocomplete="email" required>
+
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" name="subject" required>
+
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5" required></textarea>
+
+                    <button type="submit" class="button">Send message</button>
+                </form>
+
+                <div>
+                    <h3>Or find me on</h3>
+                    <ul class="rows one-column">
+                        <li><a href="https://www.linkedin.com/in/fredriksanger/">LinkedIn</a></li>
+                        <li><a href="https://x.com/kokurate">X, formerly Twitter</a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ===== LINKS ===== -->
+        <section class="screen" id="links">
+            <header class="screen-title">
+                <h2>Links</h2>
+                <a href="#home">Back</a>
+            </header>
+
+            <ul class="rows one-column">
+                <li>
+                    <!-- When the blog is online, change the line below to:
+                         <h4><a href="https://blog.kokurate.com">Official blog</a></h4>
+                         and delete "Coming soon." -->
+                    <h4>Official blog</h4>
+                    <p>Technical writeups, vulnerability disclosures, and security research. Coming soon.</p>
+                </li>
+                <li>
+                    <h4><a href="https://youtube.com/@kokurate">YouTube channel</a></h4>
+                    <p>youtube.com/@kokurate</p>
+                </li>
+            </ul>
+        </section>
+
+    </main>
+
+    <script src="js/app.js"></script>
+    <script src="js/cursor.js"></script>
+</body>
+
+</html>

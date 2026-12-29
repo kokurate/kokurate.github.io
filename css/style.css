@@ -1,0 +1,638 @@
+/* ==========================================================================
+   KOKURATE - an old pager
+
+   1. Colours and sizes      5. Lists (rows)
+   2. Basics                 6. Timeline and experience
+   3. Top bar and screens    7. Certificates
+   4. Home                   8. Contact form
+                             9. Pixel cursor
+   ========================================================================== */
+
+
+/* 1. COLOURS AND SIZES
+   Change a colour here and it changes everywhere.
+   ========================================================================== */
+
+:root {
+    --screen: #c3ccb4;      /* the green glass */
+    --ink: #20281a;         /* the dark pixels */
+    --soft: #434d38;        /* quieter text */
+    --grid: #20281a0b;      /* the faint pixel grid on the glass */
+    --dot: 3px;             /* size of one pixel on the glass */
+}
+
+[data-theme="dark"] {
+    --screen: #11160d;
+    --ink: #bfcbaa;
+    --soft: #97a384;
+    --grid: #bfcbaa0a;
+}
+
+
+/* 2. BASICS
+   ========================================================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    color: var(--ink);
+    font: 25px/1.2 'VT323', 'Courier New', monospace;
+    font-variant-ligatures: none;       /* keeps "fi" as two letters */
+}
+
+/* The glass: two sets of thin lines make the pixel grid. */
+html {
+    background:
+        linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / var(--dot) var(--dot),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / var(--dot) var(--dot),
+        var(--screen);
+}
+
+h1, h2, h3, h4 {
+    font: inherit;
+}
+
+h3 {
+    margin: 44px 0 12px;
+    font-size: 46px;
+    line-height: 1;
+}
+
+h4 {
+    font-size: 29px;
+}
+
+ul {
+    list-style: none;
+}
+
+p {
+    max-width: 62ch;
+    text-wrap: pretty;
+}
+
+button {
+    border: 0;
+    color: inherit;
+    font: inherit;
+}
+
+::selection {
+    background: var(--ink);
+    color: var(--screen);
+}
+
+/* Every link and button fills with ink from left to right, in pixel steps. */
+a,
+button {
+    color: inherit;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    background: linear-gradient(var(--ink), var(--ink)) left / 0% 100% no-repeat;
+    transition: background-size .18s steps(6), color .18s steps(2);
+}
+
+a:hover,
+a:focus-visible,
+button:hover,
+button:focus-visible {
+    background-size: 100% 100%;
+    color: var(--screen);
+    outline: none;
+}
+
+
+/* 3. TOP BAR AND SCREENS
+   ========================================================================== */
+
+.top-bar {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 18px 0 8px;
+    border-bottom: var(--dot) solid;
+}
+
+.top-bar a,
+.top-bar button {
+    padding: 4px 8px;
+    margin: 0 -8px;
+    text-decoration: none;
+}
+
+.clock {
+    margin-left: auto;      /* pushes the clock to the right */
+}
+
+/* The time blinks once a second, like a real clock. */
+.colon {
+    animation: blink 2s steps(1) infinite;
+}
+
+/* Screens are hidden, except the one named in the address bar.
+   If the address names nothing, show home. */
+.screen {
+    display: none;
+    scroll-margin-top: 200px;
+}
+
+.screen:target,
+body:not(:has(.screen:target)) #home {
+    display: block;
+    animation: draw .4s steps(14);
+}
+
+.screen-title {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 16px 0 28px;
+    background: var(--ink);
+    color: var(--screen);
+}
+
+.screen-title h2 {
+    padding: 8px 14px;
+    font-size: 34px;
+    line-height: 1;
+}
+
+/* This link sits on ink, so its colours are the other way round. */
+.screen-title a {
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    background-image: linear-gradient(var(--screen), var(--screen));
+}
+
+.screen-title a:hover,
+.screen-title a:focus-visible {
+    color: var(--ink);
+}
+
+/* Room below the last line, so the end of a screen is not cramped */
+.screen:not(#home) {
+    padding-bottom: 80px;
+}
+
+.text p + p {
+    margin-top: 16px;
+}
+
+/* A link or button with a border, like "Keep in touch" and "Send message" */
+.button {
+    display: inline-block;
+    padding: 10px 20px;
+    border: var(--dot) solid var(--ink);
+    text-decoration: none;
+}
+
+.text + .button {
+    margin-top: 28px;
+}
+
+/* A new screen is drawn from top to bottom. */
+@keyframes draw {
+    from { clip-path: inset(0 0 100% 0); }
+    to { clip-path: inset(0); }
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+
+/* 4. HOME
+   ========================================================================== */
+
+.hello {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: end;
+    gap: 24px;
+}
+
+.hello h1 {
+    font-size: 96px;
+    line-height: .82;
+}
+
+.hello p {
+    grid-column: 1 / -1;
+    max-width: 27em;
+    font-size: 29px;
+}
+
+/* The face is one picture, coloured with ink.
+   It is 16 pixels wide, so --pixel is the size of one of them. */
+.face {
+    --pixel: 9px;
+    position: relative;
+    width: calc(16 * var(--pixel));
+    height: calc(16 * var(--pixel));
+    background: var(--ink);
+    -webkit-mask: url(../images/face.svg) center / 100% 100%;
+    mask: url(../images/face.svg) center / 100% 100%;
+}
+
+/* Two small eyes behind the bar. js/app.js sets --look-x and --look-y
+   to -1, 0 or 1, so the eyes follow the mouse. */
+.eye {
+    position: absolute;
+    top: calc((7.5 + var(--look-y, 0) * .5) * var(--pixel));
+    left: calc((4.5 + var(--look-x, 0)) * var(--pixel));
+    width: var(--pixel);
+    height: var(--pixel);
+    background: var(--screen);
+    animation: close-eyes 6s steps(1) infinite;
+}
+
+.eye + .eye {
+    left: calc((10.5 + var(--look-x, 0)) * var(--pixel));
+}
+
+@keyframes close-eyes {
+    96% { transform: scaleY(0); }
+}
+
+.menu {
+    margin-top: 36px;
+}
+
+.menu a {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 12px;
+    font-size: 32px;
+    text-decoration: none;
+}
+
+/* One row is always selected. Before you choose, it is the first one. */
+.menu a:focus,
+.menu:not(:focus-within) a:first-child {
+    background-size: 100% 100%;
+    color: var(--screen);
+    outline: none;
+}
+
+.menu a:focus::after,
+.menu:not(:focus-within) a:first-child::after {
+    content: '<';
+}
+
+.hint {
+    display: none;
+    color: var(--soft);
+}
+
+@media (min-width: 900px) {
+    /* Two columns in the middle of the window, with the hint at the bottom */
+    #home {
+        grid-template-columns: 1.15fr 1fr;
+        grid-template-rows: 1fr auto;
+        column-gap: 80px;
+        align-items: center;
+        min-height: calc(100vh - 100px);
+        padding: 24px 0;
+    }
+
+    #home:target,
+    body:not(:has(.screen:target)) #home {
+        display: grid;
+    }
+
+    .menu {
+        margin-top: 0;
+    }
+
+    .hint {
+        display: block;
+        grid-column: 1 / -1;
+    }
+}
+
+
+/* 5. LISTS (ROWS)
+   A date or label on the left, the details on the right.
+   ========================================================================== */
+
+.rows li {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 0 20px;
+    padding: 14px 0;
+    border-bottom: var(--dot) dotted var(--soft);
+}
+
+.rows li:last-child {
+    border-bottom: 0;
+}
+
+.rows.one-column li {
+    display: block;
+}
+
+.rows span,
+.rows p,
+.timeline li > span,
+.timeline p,
+.certificates p {
+    color: var(--soft);
+}
+
+/* Dates line up with the bigger titles next to them. */
+.rows li:has(h4) > span,
+.timeline li > span {
+    padding-top: 4px;
+}
+
+.link-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 28px;
+}
+
+/* Achievements: the award stands out a little more than the finding. */
+.rows .recognition {
+    margin-bottom: 6px;
+    color: var(--ink);
+}
+
+/* A black bar over things that stay private. Hover it to be told off. */
+.redacted {
+    display: inline-block;
+    width: 260px;
+    max-width: 100%;
+    height: 26px;
+    margin-top: 6px;
+    background: var(--ink);
+    color: var(--screen);
+    line-height: 26px;
+    text-align: center;
+}
+
+.redacted:hover::after {
+    content: 'nice try';
+}
+
+
+/* 6. TIMELINE AND EXPERIENCE
+   ========================================================================== */
+
+.year {
+    display: grid;
+    grid-template-columns: 170px 1fr;
+    margin-bottom: 48px;
+}
+
+/* The year stays in view while you scroll through it. */
+.year h3 {
+    position: sticky;
+    top: 74px;
+    align-self: start;
+    margin: 0;
+    font-size: 64px;
+}
+
+.timeline li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 0 20px;
+    padding: 6px 0 30px 40px;
+}
+
+.timeline h4 + p {
+    color: var(--ink);
+}
+
+.timeline p + p {
+    margin-top: 6px;
+}
+
+/* The square on the line */
+.timeline li::before {
+    content: '';
+    position: absolute;
+    top: 18px;
+    left: 0;
+    width: 12px;
+    height: 12px;
+    background: var(--ink);
+    transition: box-shadow .15s steps(2);
+}
+
+.timeline li:hover::before {
+    box-shadow: 0 0 0 3px var(--screen), 0 0 0 6px var(--ink);
+}
+
+/* Your current job: the square switches between solid and hollow */
+.timeline .now::before {
+    animation: hollow 2s steps(1) infinite;
+}
+
+@keyframes hollow {
+    50% {
+        background: transparent;
+        box-shadow: inset 0 0 0 3px var(--ink);
+    }
+}
+
+/* The dotted line down to the next square */
+.timeline li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 39px;
+    bottom: -9px;
+    left: 4.5px;
+    width: var(--dot);
+    background: repeating-linear-gradient(var(--ink) 0 3px, transparent 3px 9px);
+}
+
+
+/* 7. CERTIFICATES
+   ========================================================================== */
+
+.certificates {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 32px 24px;
+}
+
+.certificates a {
+    display: block;
+}
+
+.certificates h4 {
+    padding: 6px 0;
+}
+
+/* Pictures look like part of the pager, until you point at one. */
+.certificates img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 7 / 5;
+    object-fit: contain;
+    background: white;
+    border: var(--dot) solid var(--ink);
+
+    /* These numbers turn white into the green of the glass. */
+    filter: grayscale(1) brightness(.72) sepia(.4) hue-rotate(40deg);
+}
+
+.certificates a:hover img,
+.certificates a:focus-visible img {
+    background: #c3ccb4;
+    filter: none;
+}
+
+
+/* 8. CONTACT FORM
+   ========================================================================== */
+
+.contact {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 72px;
+}
+
+.contact h3 {
+    margin-top: 0;
+}
+
+label {
+    display: block;
+    margin-bottom: 4px;
+}
+
+input,
+textarea {
+    display: block;
+    width: 100%;
+    margin-bottom: 20px;
+    padding: 8px 12px;
+    border: var(--dot) solid var(--ink);
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+    outline: var(--dot) solid var(--ink);
+}
+
+
+/* 9. PIXEL CURSOR
+   js/cursor.js draws it. The class is only added when a mouse is used.
+   ========================================================================== */
+
+#cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    pointer-events: none;           /* clicks go through it */
+    image-rendering: pixelated;
+}
+
+.pixel-cursor,
+.pixel-cursor * {
+    cursor: none;
+}
+
+.pixel-cursor :is(input, textarea) {
+    cursor: text;
+}
+
+
+/* SMALLER SCREENS
+   ========================================================================== */
+
+@media (max-width: 899px) {
+    body {
+        padding: 0 20px;
+        font-size: 24px;
+    }
+
+    #home {
+        padding: 36px 0 60px;
+    }
+
+    .hello {
+        gap: 18px;
+    }
+
+    .hello h1 {
+        font-size: min(64px, 16vw);     /* a little smaller on small phones */
+    }
+
+    .hello p {
+        font-size: 26px;
+    }
+
+    .face {
+        --pixel: 6px;
+    }
+
+    .contact {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+}
+
+@media (max-width: 600px) {
+    .top-bar {
+        gap: 16px;
+        font-size: min(22px, 5.8vw);
+        white-space: nowrap;
+    }
+
+    .weekday {
+        display: none;
+    }
+
+    /* Everything goes in one column. */
+    .year,
+    .rows li,
+    .timeline li {
+        display: block;
+    }
+
+    .year h3 {
+        position: static;
+        margin-bottom: 10px;
+    }
+
+    .timeline li {
+        padding-left: 32px;
+    }
+
+    .certificates {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px 16px;
+    }
+}
+
+
+/* For people who turned off animations on their device */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
